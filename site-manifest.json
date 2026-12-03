@@ -1,0 +1,72 @@
+{
+  "format": "zip-parts",
+  "archive_sha256": "de7e79ede21252a774486a127c9c35580cb55ccb0f55d37d4923ac478c897d37",
+  "file_count": 2094,
+  "parts": [
+    {
+      "name": "site.zip.001",
+      "bytes": 20971520,
+      "sha256": "b70c4fe5ece06ff6ca7c5df38f0f13910c65ec2cac4d964508a6249a526e6eb4"
+    },
+    {
+      "name": "site.zip.002",
+      "bytes": 20971520,
+      "sha256": "df115d4db6957885623dc050faeb17f5dfc5be2de67316285058b8caf627e854"
+    },
+    {
+      "name": "site.zip.003",
+      "bytes": 20971520,
+      "sha256": "ab475eb9d12267503bf26be95b31048fb7d09159a8f3ad2abafd6431c95fcb99"
+    },
+    {
+      "name": "site.zip.004",
+      "bytes": 20971520,
+      "sha256": "cae2e6a1f2dce3aa63e7aca71881d9e60d6b463b97f31ddcb1f8e24dd293c6e1"
+    },
+    {
+      "name": "site.zip.005",
+      "bytes": 20971520,
+      "sha256": "87ddf082427853e0801a8cb3a0c03fdea3e1437ac75e1260d9466b60c7852b33"
+    },
+    {
+      "name": "site.zip.006",
+      "bytes": 20971520,
+      "sha256": "11b6c14971c4630e8573b0ebe25f5bde9fb6c9c90266919740a767262e90e3c9"
+    },
+    {
+      "name": "site.zip.007",
+      "bytes": 20971520,
+      "sha256": "386db6fcb99368aa667af3f602caee90ed3300fb69e07abfb6f54f37834ad508"
+    },
+    {
+      "name": "site.zip.008",
+      "bytes": 20971520,
+      "sha256": "74a25c08cf95f767c61ea383476e074c04ceccdc790ca1836278938d5190970c"
+    },
+    {
+      "name": "site.zip.009",
+      "bytes": 20971520,
+      "sha256": "b79db92707dd39a5e26e617cd49ddd43a9bb18a325523597a63fcb98920aadd4"
+    },
+    {
+      "name": "site.zip.010",
+      "bytes": 20971520,
+      "sha256": "686fcc6245556440ed0db2c44553081efd2a58465107e3824a9ef9762c75a790"
+    },
+    {
+      "name": "site.zip.011",
+      "bytes": 20971520,
+      "sha256": "368eb3a458d645cd239c6f1add2eadb40d30a0be39859444a68ae921fba13b50"
+    },
+    {
+      "name": "site.zip.012",
+      "bytes": 20971520,
+      "sha256": "519bcbb569f1b8d78a12f9a7083aa0cc69e84b774210106b42ed95a0c1435d2c"
+    },
+    {
+      "name": "site.zip.013",
+      "bytes": 13584071,
+      "sha256": "acbbc8490ddec76c167d27712cb36ad0c183027349d5416d061a4ef9585d6b17"
+    }
+  ]
+}
