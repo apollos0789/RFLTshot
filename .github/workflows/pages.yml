@@ -1,0 +1,70 @@
+name: Publish Ruifang Map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site.zip.*'
+      - 'site-manifest.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website package
+        uses: actions/checkout@v6
+
+      - name: Verify and unpack website
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import json
+          import zipfile
+
+          manifest = json.loads(Path("site-manifest.json").read_text())
+          archive = Path("site.zip")
+          digest = hashlib.sha256()
+          with archive.open("wb") as destination:
+              for part in manifest["parts"]:
+                  content = Path(part["name"]).read_bytes()
+                  assert len(content) == part["bytes"], part["name"]
+                  assert hashlib.sha256(content).hexdigest() == part["sha256"], part["name"]
+                  digest.update(content)
+                  destination.write(content)
+          assert digest.hexdigest() == manifest["archive_sha256"]
+          output = Path("_site")
+          output.mkdir()
+          with zipfile.ZipFile(archive) as source:
+              assert len(source.infolist()) == manifest["file_count"]
+              for item in source.infolist():
+                  assert (output / item.filename).resolve().is_relative_to(output.resolve())
+              source.extractall(output)
+          assert (output / "index.html").is_file()
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
