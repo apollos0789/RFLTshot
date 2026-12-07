@@ -2,6 +2,6 @@
 
 @media(max-width:800px){.brand{min-width:0}.brand-flights{display:none}.brand p{white-space:nowrap}.header-actions{flex-shrink:0}.header-actions button{white-space:nowrap}.sidebar .panel-heading{position:sticky;top:0;background:#fff;z-index:2;padding-bottom:10px}.mobile-layers{flex-shrink:0}}
 
-#pdf-highlight-swatch{background:repeating-linear-gradient(135deg,transparent 0 4px,#ff3b30 4px 6px,transparent 6px 10px)}
+#pdf-highlight-swatch{background:repeating-linear-gradient(135deg,transparent 0 3px,#ff3b30 3px 7px,transparent 7px 10px)}
 
 #nlsc2024-canvas{z-index:3}#parcels-canvas{z-index:4}#annotation-canvas{z-index:5}#cursor-canvas{z-index:6}.nlsc-icon{background:#eaf3ee;color:#417c58}.nlsc-credit{position:absolute;left:18px;bottom:72px;max-width:calc(100% - 36px);z-index:7;padding:6px 9px;border-radius:5px;background:#fffffff0;color:#374d46;font-size:12px;line-height:1.5;box-shadow:0 1px 5px #0001}.nlsc-credit a{color:inherit}.nlsc-credit[hidden]{display:none}@media(max-width:600px){.nlsc-credit{left:10px;bottom:118px;max-width:calc(100% - 20px);font-size:11px}}
