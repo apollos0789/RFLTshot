@@ -2,7 +2,7 @@
   'use strict';
   const C=window.MAP_CONFIG, $=id=>document.getElementById(id);
   if(!C){$('map-error').hidden=false;$('map-error').textContent='圖資尚未準備完成，請稍後重新開啟。';return;}
-  const viewport=$('viewport'), keys=['aerial','google','parcels'];
+  const viewport=$('viewport'), keys=['aerial','google','nlsc2024','parcels'];
   const layerState=Object.fromEntries(keys.map(k=>[k,{...C.defaults[k]}]));
   const canvases=Object.fromEntries(keys.map(k=>[k,$(k+'-canvas')]));
   const contexts=Object.fromEntries(keys.map(k=>[k,canvases[k].getContext('2d')]));
@@ -65,12 +65,13 @@
   function draw(){
     scheduled=false;tick++;pending=0;failedVisible=false;
     for(const k of keys){const ctx=prepare(k),state=layerState[k];canvases[k].style.opacity=String(1-state.transparency/100);canvases[k].hidden=!state.enabled;if(!state.enabled||state.transparency===100)continue;ctx.save();ctx.beginPath();ctx.rect(0,0,C.width,C.height);ctx.clip();
-      if(k==='aerial')drawAerial(ctx);else{const r=imageAsset(k==='parcels'?'parcels:'+parcelSource:k,k==='google'?C.googleImage:parcelSources[parcelSource]);if(r.ready){const adjustment=alignmentControllers[k].adjust;ctx.translate(C.width/2+adjustment.east/C.metersPerPixel,C.height/2-adjustment.north/C.metersPerPixel);ctx.rotate(adjustment.rotation*Math.PI/180);ctx.scale(adjustment.scale/100,adjustment.scale/100);const imageRect=k==='google'&&C.googleImageRect?C.googleImageRect:{x:0,y:0,width:C.width,height:C.height};ctx.drawImage(r.image,imageRect.x-C.width/2,imageRect.y-C.height/2,imageRect.width,imageRect.height);}else if(r.failed)failedVisible=true;else pending++;}ctx.restore();
+      if(k==='aerial')drawAerial(ctx);else{const r=imageAsset(k==='parcels'?'parcels:'+parcelSource:k,k==='google'?C.googleImage:k==='nlsc2024'?C.nlsc2024Image:parcelSources[parcelSource]);if(r.ready){const adjustment=alignmentControllers[k].adjust;ctx.translate(C.width/2+adjustment.east/C.metersPerPixel,C.height/2-adjustment.north/C.metersPerPixel);ctx.rotate(adjustment.rotation*Math.PI/180);ctx.scale(adjustment.scale/100,adjustment.scale/100);const imageRect=k==='google'&&C.googleImageRect?C.googleImageRect:{x:0,y:0,width:C.width,height:C.height};ctx.drawImage(r.image,imageRect.x-C.width/2,imageRect.y-C.height/2,imageRect.width,imageRect.height);}else if(r.failed)failedVisible=true;else pending++;}ctx.restore();
     }
     annotation?.draw();
     $('loading-status').hidden=pending===0;$('map-error').hidden=!failedVisible;if(failedVisible)$('map-error').textContent='部分圖資未能載入，請重新整理此頁。';
     $('zoom-label').textContent=Math.abs(camera.scale-fitScale)<1e-5?'全圖':Math.round(camera.scale*100)+'%';
     $('google-credit').hidden=!layerState.google.enabled||layerState.google.transparency===100;
+    $('nlsc2024-credit').hidden=!layerState.nlsc2024.enabled||layerState.nlsc2024.transparency===100;
     const target=100*C.metersPerPixel/camera.scale,power=10**Math.floor(Math.log10(target));let meters=power;for(const factor of [1,2,5])if(factor*power<=target)meters=factor*power;
     $('scale-text').textContent=meters>=1000?meters/1000+' 公里':meters+' 公尺';$('scale-bar').style.width=(meters/C.metersPerPixel*camera.scale)+'px';
     for(const controller of Object.values(alignmentControllers))controller.updateScale();
@@ -123,7 +124,7 @@
     $('pdf-highlight-legend').hidden=false;$('pdf-highlight-label').textContent=parcelSource==='pdf'?'PDF 原有黃色標記':'PDF 標記地塊（紅色斜線）';$('pdf-highlight-swatch').style.background=parcelSource==='pdf'?'#f5b640':'repeating-linear-gradient(135deg,transparent 0 4px,#ff3b30 4px 6px,transparent 6px 10px)';requestDraw();
   }
   $('parcel-source').addEventListener('change',e=>{if(!Object.hasOwn(parcelSources,e.target.value))return;parcelSource=e.target.value;try{localStorage.setItem(parcelSourceKey,parcelSource);}catch{}layerState.parcels.enabled=true;syncParcelSource();syncControls();});
-  for(const layer of ['google','parcels'])alignmentControllers[layer]=window.createLayerAlignment({layer,prefix:layer==='google'?'':'parcel-',rootId:layer+'-alignment',defaults:window.MAP_ALIGNMENT_DEFAULTS?.[layer],bounds:C.bounds,metersPerPixel:C.metersPerPixel,getScale:()=>camera.scale,onChange:requestDraw,onNudge:()=>{layerState[layer].enabled=true;syncControls();}});
+  for(const layer of ['google','nlsc2024','parcels'])alignmentControllers[layer]=window.createLayerAlignment({layer,prefix:layer==='google'?'':layer==='nlsc2024'?'nlsc-':'parcel-',rootId:layer+'-alignment',defaults:layer==='nlsc2024'?C.nlsc2024Alignment:window.MAP_ALIGNMENT_DEFAULTS?.[layer],bounds:C.bounds,metersPerPixel:C.metersPerPixel,getScale:()=>camera.scale,onChange:requestDraw,onNudge:()=>{layerState[layer].enabled=true;syncControls();}});
   annotation=window.createMapAnnotations({viewport,config:C,getCamera:()=>camera,getSize:()=>({width,height,dpr}),requestDraw});
   syncParcelSource();
   new ResizeObserver(resize).observe(viewport);syncControls();
