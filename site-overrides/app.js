@@ -11,10 +11,6 @@
   const camera={scale:1,x:0,y:0}, cache=new Map(), pointers=new Map();
   let annotation=null;
   const alignmentControllers={};
-  const parcelSources={pdf:'assets/parcels-pdf.png?v=pdf-v7',original:C.parcelImage};
-  const parcelSourceKey='tiaohe-parcel-source-panorama-v2:'+C.bounds.join(',');
-  let parcelSource='original';
-  try{const saved=localStorage.getItem(parcelSourceKey);if(Object.hasOwn(parcelSources,saved))parcelSource=saved;}catch{}
   let width=0,height=0,dpr=1,fitScale=1,scheduled=false,tick=0,firstResize=true;
   const images={};let pending=0,failedVisible=false;
   function imageAsset(name,path){
@@ -65,7 +61,7 @@
   function draw(){
     scheduled=false;tick++;pending=0;failedVisible=false;
     for(const k of keys){const ctx=prepare(k),state=layerState[k];canvases[k].style.opacity=String(1-state.transparency/100);canvases[k].hidden=!state.enabled;if(!state.enabled||state.transparency===100)continue;ctx.save();ctx.beginPath();ctx.rect(0,0,C.width,C.height);ctx.clip();
-      if(k==='aerial')drawAerial(ctx);else{const r=imageAsset(k==='parcels'?'parcels:'+parcelSource:k,k==='google'?C.googleImage:k==='nlsc2024'?C.nlsc2024Image:parcelSources[parcelSource]);if(r.ready){const adjustment=alignmentControllers[k].adjust;ctx.translate(C.width/2+adjustment.east/C.metersPerPixel,C.height/2-adjustment.north/C.metersPerPixel);ctx.rotate(adjustment.rotation*Math.PI/180);ctx.scale(adjustment.scale/100,adjustment.scale/100);const imageRect=k==='google'&&C.googleImageRect?C.googleImageRect:{x:0,y:0,width:C.width,height:C.height};ctx.drawImage(r.image,imageRect.x-C.width/2,imageRect.y-C.height/2,imageRect.width,imageRect.height);}else if(r.failed)failedVisible=true;else pending++;}ctx.restore();
+      if(k==='aerial')drawAerial(ctx);else{const r=imageAsset(k,k==='google'?C.googleImage:k==='nlsc2024'?C.nlsc2024Image:C.parcelImage);if(r.ready){const adjustment=alignmentControllers[k].adjust;ctx.translate(C.width/2+adjustment.east/C.metersPerPixel,C.height/2-adjustment.north/C.metersPerPixel);ctx.rotate(adjustment.rotation*Math.PI/180);ctx.scale(adjustment.scale/100,adjustment.scale/100);const imageRect=k==='google'&&C.googleImageRect?C.googleImageRect:{x:0,y:0,width:C.width,height:C.height};ctx.drawImage(r.image,imageRect.x-C.width/2,imageRect.y-C.height/2,imageRect.width,imageRect.height);}else if(r.failed)failedVisible=true;else pending++;}ctx.restore();
     }
     annotation?.draw();
     $('loading-status').hidden=pending===0;$('map-error').hidden=!failedVisible;if(failedVisible)$('map-error').textContent='部分圖資未能載入，請重新整理此頁。';
@@ -116,16 +112,7 @@
   compactLayout.addEventListener('change',()=>{mobilePanel(false);updateLayoutBounds();});
   window.addEventListener('resize',updateLayoutBounds);window.visualViewport?.addEventListener('resize',updateLayoutBounds);updateLayoutBounds();
   $('google-map-link').href='https://www.google.com/maps/@'+C.center.lat+','+C.center.lng+',17z/data=!3m1!1e3';
-  function syncParcelSource(){
-    $('parcel-source').value=parcelSource;
-    $('parcel-source-note').textContent=parcelSource==='pdf'?'PDF 原圖 · 去白底':'橘黃地界 · 紅色斜線標記';
-    $('parcel-source-caption').textContent=parcelSource==='pdf'?'保留 PDF 原有黑線、地號與橘色標示；未涵蓋的區域留空。':'橘黃色地界與地號；紅色斜線對應 PDF 黃色標記範圍。';
-    $('parcel-legend-line').style.background=parcelSource==='pdf'?'#303030':'#ffb82c';
-    $('pdf-highlight-legend').hidden=false;$('pdf-highlight-label').textContent=parcelSource==='pdf'?'PDF 原有黃色標記':'PDF 標記地塊（紅色斜線）';$('pdf-highlight-swatch').style.background=parcelSource==='pdf'?'#f5b640':'repeating-linear-gradient(135deg,transparent 0 4px,#ff3b30 4px 6px,transparent 6px 10px)';requestDraw();
-  }
-  $('parcel-source').addEventListener('change',e=>{if(!Object.hasOwn(parcelSources,e.target.value))return;parcelSource=e.target.value;try{localStorage.setItem(parcelSourceKey,parcelSource);}catch{}layerState.parcels.enabled=true;syncParcelSource();syncControls();});
   for(const layer of ['google','nlsc2024','parcels'])alignmentControllers[layer]=window.createLayerAlignment({layer,prefix:layer==='google'?'':layer==='nlsc2024'?'nlsc-':'parcel-',rootId:layer+'-alignment',defaults:layer==='nlsc2024'?C.nlsc2024Alignment:window.MAP_ALIGNMENT_DEFAULTS?.[layer],bounds:C.bounds,metersPerPixel:C.metersPerPixel,getScale:()=>camera.scale,onChange:requestDraw,onNudge:()=>{layerState[layer].enabled=true;syncControls();}});
   annotation=window.createMapAnnotations({viewport,config:C,getCamera:()=>camera,getSize:()=>({width,height,dpr}),requestDraw});
-  syncParcelSource();
   new ResizeObserver(resize).observe(viewport);syncControls();
 })();
