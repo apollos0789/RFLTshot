@@ -117,10 +117,10 @@
   $('google-map-link').href='https://www.google.com/maps/@'+C.center.lat+','+C.center.lng+',17z/data=!3m1!1e3';
   function syncParcelSource(){
     $('parcel-source').value=parcelSource;
-    $('parcel-source-note').textContent=parcelSource==='pdf'?'PDF 原圖 · 去白底':'全景_0 · 已去背';
-    $('parcel-source-caption').textContent=parcelSource==='pdf'?'保留 PDF 原有黑線、地號與橘色標示；未涵蓋的區域留空。':'全景_0.png 的紫紅色地界與地號，衛星背景已去除。';
-    $('parcel-legend-line').style.background=parcelSource==='pdf'?'#303030':'#c417cf';
-    $('pdf-highlight-legend').hidden=parcelSource!=='pdf';requestDraw();
+    $('parcel-source-note').textContent=parcelSource==='pdf'?'PDF 原圖 · 去白底':'天藍地界 · 黃色斜線標記';
+    $('parcel-source-caption').textContent=parcelSource==='pdf'?'保留 PDF 原有黑線、地號與橘色標示；未涵蓋的區域留空。':'天藍色地界與地號；黃色斜線對應 PDF 黃色標記範圍。';
+    $('parcel-legend-line').style.background=parcelSource==='pdf'?'#303030':'#38bdf8';
+    $('pdf-highlight-legend').hidden=false;$('pdf-highlight-label').textContent=parcelSource==='pdf'?'PDF 原有黃色標記':'PDF 標記地塊（黃色斜線）';$('pdf-highlight-swatch').style.background=parcelSource==='pdf'?'#f5b640':'repeating-linear-gradient(135deg,transparent 0 4px,#ffdf00 4px 6px,transparent 6px 10px)';requestDraw();
   }
   $('parcel-source').addEventListener('change',e=>{if(!Object.hasOwn(parcelSources,e.target.value))return;parcelSource=e.target.value;try{localStorage.setItem(parcelSourceKey,parcelSource);}catch{}layerState.parcels.enabled=true;syncParcelSource();syncControls();});
   for(const layer of ['google','parcels'])alignmentControllers[layer]=window.createLayerAlignment({layer,prefix:layer==='google'?'':'parcel-',rootId:layer+'-alignment',defaults:window.MAP_ALIGNMENT_DEFAULTS?.[layer],bounds:C.bounds,metersPerPixel:C.metersPerPixel,getScale:()=>camera.scale,onChange:requestDraw,onNudge:()=>{layerState[layer].enabled=true;syncControls();}});
