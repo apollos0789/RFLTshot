@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14786c">
+  <title>瑞芳龍潭路段｜航拍圖層總覽（自適應獨立版）</title>
+  <meta name="description" content="在同一範圍比較瑞芳龍潭路段高清航拍、Google 衛星參考圖與地塊地號，自由開關圖層並調整透明度。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=tools-v4">
+  <link rel="stylesheet" href="annotations.css?v=pdf-v7">
+  <link rel="stylesheet" href="responsive.css">
+  <script defer src="data/config.js?v=panorama-20261207"></script>
+  <script defer src="data/alignment-defaults.js?v=parcel-default-20261202"></script>
+  <script defer src="alignment.js?v=parcel-align-v6"></script>
+  <script defer src="annotations.js"></script>
+  <script defer src="app.js?v=panorama-20261207"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="layers-icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></symbol>
+    <symbol id="fit-icon" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="photo-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+    <symbol id="map-icon" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
+    <symbol id="parcel-icon" viewBox="0 0 24 24"><path d="m3 7 8-4 10 6-3 11-10-2-5-11Zm8-4 1 10-4 5m4-5 9-4"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 0 6M5 4v5h5"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="draw-pan" viewBox="0 0 24 24"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-3a1.5 1.5 0 0 1 3 0v6c0 4-3 7-7 7h-1c-2 0-3-1-4-3l-4-5a1.5 1.5 0 0 1 2-2l2 2Z"/></symbol>
+    <symbol id="draw-pen" viewBox="0 0 24 24"><path d="m15 3 6 6-10 10-7 1 1-7L15 3Zm-9 9 6 6m1-13 6 6M3 22h8"/></symbol>
+    <symbol id="draw-rectangle" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M2 5h4M4 3v4m14 12h4m-2-2v4"/></symbol>
+    <symbol id="draw-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1"/><path d="m13 11 5-5"/></symbol>
+    <symbol id="draw-arrow" viewBox="0 0 24 24"><path d="m4 20 14-14M10 4h10v10"/></symbol>
+    <symbol id="draw-polyline" viewBox="0 0 24 24"><path d="m4 17 5-11 10 4-3 10-12-3Z"/><rect x="2.5" y="15.5" width="3" height="3" fill="currentColor"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="19" cy="10" r="2" fill="currentColor"/></symbol>
+    <symbol id="draw-eraser" viewBox="0 0 24 24"><path d="m9 19-6-6 10-10 8 8-8 8H9Zm-2-10 8 8m-3 2h10"/></symbol>
+    <symbol id="draw-glow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="draw-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="draw-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5a11 11 0 0 1 3 0c6 0 10 7 10 7a20 20 0 0 1-3 4M6 6a20 20 0 0 0-4 6s4 7 10 7a11 11 0 0 0 5-1"/></symbol>
+    <symbol id="draw-undo" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5m-5-5h11a6 6 0 0 1 0 12"/></symbol>
+  </defs></svg>
+  <header class="header">
+    <div class="brand"><span class="brand-mark"><svg><use href="#layers-icon"/></svg></span><div><h1>瑞芳龍潭路段<span>航拍圖層總覽</span></h1><p>航拍圖攝影建立於<time datetime="2026-11-30">2026.11.30</time>-<time datetime="2026-12-03">12.03</time></p></div></div>
+    <div class="header-actions"><span class="scope-tag">地塊全景範圍</span><button class="text-button" id="open-info"><svg><use href="#info-icon"/></svg><span>資料說明</span></button><button class="mobile-layers" id="mobile-layers" aria-expanded="false" aria-controls="sidebar"><svg><use href="#layers-icon"/></svg>圖層</button></div>
+  </header>
+  <div class="drawing-toolbar" role="toolbar" aria-label="繪圖工具欄">
+    <div class="drawing-tools">
+      <button class="draw-button" data-tool="pan" aria-label="移動地圖" title="移動地圖" aria-pressed="true"><svg><use href="#draw-pan"/></svg></button>
+      <span class="tool-divider"></span>
+      <button class="draw-button" data-tool="pen" aria-label="記號筆" title="記號筆" aria-pressed="false"><svg><use href="#draw-pen"/></svg></button>
+      <button id="tool-shape" class="draw-button" data-tool="shape" aria-label="圖形工具" title="圖形工具：兩點矩形" aria-pressed="false"><svg><use id="shape-tool-icon" href="#draw-rectangle"/></svg><span class="tool-chevron"></span></button>
+      <button class="draw-button" data-tool="eraser" aria-label="橡皮擦" title="橡皮擦" aria-pressed="false"><svg><use href="#draw-eraser"/></svg></button>
+      <button class="draw-button" data-tool="glow" aria-label="亮點" title="亮點" aria-pressed="false"><svg><use href="#draw-glow"/></svg></button>
+      <span class="tool-divider"></span>
+      <button id="toggle-annotations" class="draw-button" aria-label="顯示或隱藏筆跡" title="隱藏筆跡" aria-pressed="true"><svg><use id="annotation-eye" href="#draw-eye"/></svg></button>
+      <button id="undo-annotation" class="draw-button" aria-label="復原筆跡" title="復原筆跡（Ctrl＋Z）" disabled><svg><use href="#draw-undo"/></svg></button>
+      <button id="reset-annotations" class="reset-drawing" title="清空所有筆跡；可用復原還原" disabled>重製</button>
+    </div>
+    <p id="tool-hint" class="tool-hint">拖曳移動地圖</p><span id="annotation-status" class="sr-only" role="status"></span>
+    <section id="tool-options" class="tool-options" aria-label="繪圖設定" hidden>
+      <button id="close-tool-options" class="icon-button options-close" aria-label="關閉繪圖設定" title="關閉繪圖設定"><svg><use href="#close-icon"/></svg></button>
+      <div id="shape-options" class="shape-options" role="radiogroup" aria-label="圖形種類" hidden>
+        <button data-shape="rectangle" role="radio" aria-checked="true" title="兩點矩形"><svg><use href="#draw-rectangle"/></svg><span>矩形</span></button>
+        <button data-shape="circle" role="radio" aria-checked="false" title="中心點圓"><svg><use href="#draw-circle"/></svg><span>圓形</span></button>
+        <button data-shape="arrow" role="radio" aria-checked="false" title="先選指向物，再拉尾巴"><svg><use href="#draw-arrow"/></svg><span>箭頭</span></button>
+        <button data-shape="polyline" role="radio" aria-checked="false" title="連續線段，回到起點自動閉合"><svg><use href="#draw-polyline"/></svg><span>線段</span></button>
+      </div>
+      <div id="stroke-options" class="drawing-option-row"><label id="stroke-size-label" for="stroke-size">筆粗</label><input id="stroke-size" type="range" min="1" max="60" value="4" aria-labelledby="stroke-size-label"><output id="stroke-size-value" for="stroke-size">4 px</output></div>
+      <div id="color-options">
+        <div class="drawing-option-row"><label for="palette-scheme">配色</label><select id="palette-scheme"><option value="vivid">鮮明</option><option value="contrast">高對比</option><option value="soft">柔和</option></select><label class="custom-color-label" for="custom-color">自訂<input id="custom-color" type="color" value="#ff3b30" aria-label="自訂顏色"></label></div>
+        <div id="color-swatches" class="color-swatches" role="group" aria-label="選擇顏色"></div>
+      </div>
+      <div id="brightness-options" class="drawing-option-row" hidden><label for="glow-brightness">亮度</label><input id="glow-brightness" type="range" min="10" max="100" value="80"><output id="glow-brightness-value" for="glow-brightness">80%</output></div>
+    </section>
+  </div>
+  <main class="workspace">
+    <section class="map-region" aria-label="航拍圖層地圖">
+      <div id="viewport" class="viewport" tabindex="0" role="application" aria-label="可縮放地圖。拖曳平移，使用滾輪或加減按鈕縮放，Home 鍵返回全圖。">
+        <canvas id="aerial-canvas" aria-label="高清航拍圖層"></canvas>
+        <canvas id="google-canvas" aria-label="Google 衛星參考圖層"></canvas>
+        <canvas id="parcels-canvas" aria-label="地塊與地號參考圖層"></canvas>
+        <canvas id="annotation-canvas" aria-label="透明筆跡圖層"></canvas>
+        <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="map-top-tools"><button id="fit-view" class="map-button"><svg><use href="#fit-icon"/></svg>回到全圖</button><div id="loading-status" class="loading-status" role="status" aria-live="polite" hidden><span class="spinner"></span>載入細節…</div></div>
+      <div class="map-bottom-tools"><div class="zoom-controls" aria-label="縮放控制"><button id="zoom-in" aria-label="放大">+</button><span id="zoom-label" title="相對於完整航拍像素的縮放比例">全圖</span><button id="zoom-out" aria-label="縮小">−</button></div><button id="native-view" class="map-button native-button">原始細節</button></div>
+      <div class="scale-control" aria-label="地圖比例尺"><span id="scale-text">100 公尺</span><div id="scale-bar"></div></div>
+      <div id="map-error" class="map-error" role="alert" hidden></div>
+      <div id="google-credit" class="google-credit" hidden><img src="assets/google-logo.jpg" alt="Google"><span>影像 ©2026 Airbus、Maxar Technologies<br>地圖資料 ©2026 Google · 衛星參考截圖</span></div>
+      <div class="gesture-hint" id="gesture-hint">拖曳平移 <span>·</span> 滾輪縮放</div>
+    </section>
+    <button id="layers-backdrop" aria-label="關閉圖層設定" tabindex="-1" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="圖層設定">
+      <div class="panel-heading"><div><p class="eyebrow">LAYER CONTROLS</p><h2>圖層設定</h2></div><button id="close-layers" class="icon-button mobile-only" aria-label="關閉圖層設定"><svg><use href="#close-icon"/></svg></button><span id="enabled-count" class="count-tag">1 個開啟</span></div>
+      <p class="panel-intro">打開想比較的圖層，<br>拖動滑桿調整透明度。</p>
+      <div class="layer-list">
+        <article class="layer-card" data-layer="aerial"><div class="layer-title-row"><span class="layer-icon aerial-icon"><svg><use href="#photo-icon"/></svg></span><div class="layer-titles"><label for="aerial-toggle" id="aerial-title">高清航拍圖</label><p>原始高解析</p></div><input class="toggle" type="checkbox" role="switch" id="aerial-toggle" aria-labelledby="aerial-title" checked></div><div class="opacity-label"><label for="aerial-transparency">透明度</label><output id="aerial-value" for="aerial-transparency">0%</output></div><input type="range" id="aerial-transparency" min="0" max="100" value="0" aria-label="高清航拍圖透明度"><div class="range-labels"><span>不透明</span><span>透明</span></div></article>
+        <article class="layer-card" data-layer="google"><div class="layer-title-row"><span class="layer-icon google-icon"><svg><use href="#map-icon"/></svg></span><div class="layer-titles"><label for="google-toggle" id="google-title">Google 地圖</label><p>已儲存預設對位</p></div><input class="toggle" type="checkbox" role="switch" id="google-toggle" aria-labelledby="google-title"></div><div class="opacity-label"><label for="google-transparency">透明度</label><output id="google-value" for="google-transparency">30%</output></div><input type="range" id="google-transparency" min="0" max="100" value="30" aria-label="Google 地圖透明度"><div class="range-labels"><span>不透明</span><span>透明</span></div><details id="google-alignment" class="satellite-alignment"><summary>位置微調</summary><p>用方向鍵移動衛星圖，步距以目前畫面像素計算。放大後可做更細的地面位置調整。</p>
+<div class="nudge-scale" aria-label="移動步距比例尺"><div class="nudge-scale-heading"><span>每次移動</span><output id="nudge-step-value" for="nudge-step">1 px</output></div><div id="nudge-ground-distance" class="nudge-ground-distance">換算距離中…</div><div class="nudge-ruler-track"><div id="nudge-ruler" class="nudge-ruler"></div></div><div id="nudge-ruler-label" class="nudge-ruler-label">比例尺為 10 次移動距離</div></div>
+<label class="nudge-slider-label" for="nudge-step">移動步距</label><input id="nudge-step" class="nudge-step" type="range" min="1" max="10" step="1" value="1" aria-label="每次移動像素"><div class="nudge-range-labels"><span>1 px</span><span>10 px</span></div>
+<div class="nudge-pad" role="group" aria-label="衛星圖方向鍵"><button type="button" data-nudge="up" class="nudge-up" aria-label="衛星圖向上移動" title="向上移動"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button><button type="button" data-nudge="left" class="nudge-left" aria-label="衛星圖向左移動" title="向左移動"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><span class="nudge-center" id="nudge-center" aria-hidden="true">1 px</span><button type="button" data-nudge="right" class="nudge-right" aria-label="衛星圖向右移動" title="向右移動"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button type="button" data-nudge="down" class="nudge-down" aria-label="衛星圖向下移動" title="向下移動"><svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button></div>
+<p class="nudge-keyboard-hint">方向鍵取得焦點後，也可用鍵盤方向鍵調整。</p><details class="alignment-advanced"><summary>數值、比例與旋轉</summary><div class="alignment-grid"><label for="align-east">東西位移（公尺）<input id="align-east" type="number" min="-1000" max="1000" step="0.001" value="0"></label><label for="align-north">南北位移（公尺）<input id="align-north" type="number" min="-1000" max="1000" step="0.001" value="0"></label><label for="align-scale">比例（%）<input id="align-scale" type="number" min="50" max="200" step="0.1" value="100"></label><label for="align-rotation">順時針旋轉（度）<input id="align-rotation" type="number" min="-180" max="180" step="0.1" value="0"></label></div><button id="original-alignment" class="alignment-reset">使用原始座標</button></details><button id="reset-alignment" class="alignment-reset">回到預設位置</button><div id="alignment-state" class="alignment-live" aria-live="polite">使用預設位置</div></details></article>
+        <article class="layer-card" data-layer="parcels"><div class="layer-title-row"><span class="layer-icon parcels-icon"><svg><use href="#parcel-icon"/></svg></span><div class="layer-titles"><label for="parcels-toggle" id="parcels-title">地塊與地號</label><p id="parcel-source-note">全景_0 · 已去背</p></div><input class="toggle" type="checkbox" role="switch" id="parcels-toggle" aria-labelledby="parcels-title"></div><div class="opacity-label"><label for="parcels-transparency">透明度</label><output id="parcels-value" for="parcels-transparency">30%</output></div><input type="range" id="parcels-transparency" min="0" max="100" value="30" aria-label="地塊與地號透明度"><div class="range-labels"><span>不透明</span><span>透明</span></div><div class="parcel-source-control"><label for="parcel-source">地塊圖來源</label><select id="parcel-source"><option value="original" selected>全景_0（去背地界與地號）</option><option value="pdf">PDF 地塊圖（橘色標示）</option></select><p id="parcel-source-caption">全景_0.png 的紫紅色地界與地號，衛星背景已去除。</p></div><details id="parcels-alignment" class="satellite-alignment"><summary>地塊位置微調</summary><p>獨立調整地塊與地號，Google 地圖位置不會跟著改變。步距以目前畫面像素計算。</p>
+<div class="nudge-scale" aria-label="地塊移動步距比例尺"><div class="nudge-scale-heading"><span>每次移動</span><output id="parcel-nudge-step-value" for="parcel-nudge-step">1 px</output></div><div id="parcel-nudge-ground-distance" class="nudge-ground-distance">換算距離中…</div><div class="nudge-ruler-track"><div id="parcel-nudge-ruler" class="nudge-ruler"></div></div><div id="parcel-nudge-ruler-label" class="nudge-ruler-label">比例尺為 10 次移動距離</div></div>
+<label class="nudge-slider-label" for="parcel-nudge-step">移動步距</label><input id="parcel-nudge-step" class="nudge-step" type="range" min="1" max="10" step="1" value="1" aria-label="地塊每次移動像素"><div class="nudge-range-labels"><span>1 px</span><span>10 px</span></div>
+<div class="nudge-pad" role="group" aria-label="地塊與地號方向鍵"><button type="button" data-nudge="up" class="nudge-up" aria-label="地塊與地號向上移動" title="向上移動"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button><button type="button" data-nudge="left" class="nudge-left" aria-label="地塊與地號向左移動" title="向左移動"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><span class="nudge-center" id="parcel-nudge-center" aria-hidden="true">1 px</span><button type="button" data-nudge="right" class="nudge-right" aria-label="地塊與地號向右移動" title="向右移動"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button type="button" data-nudge="down" class="nudge-down" aria-label="地塊與地號向下移動" title="向下移動"><svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button></div>
+<p class="nudge-keyboard-hint">方向鍵取得焦點後，也可用鍵盤方向鍵調整。</p><details class="alignment-advanced"><summary>數值、比例與旋轉</summary><div class="alignment-grid"><label for="parcel-align-east">東西位移（公尺）<input id="parcel-align-east" type="number" min="-1000" max="1000" step="0.001" value="0"></label><label for="parcel-align-north">南北位移（公尺）<input id="parcel-align-north" type="number" min="-1000" max="1000" step="0.001" value="0"></label><label for="parcel-align-scale">比例（%）<input id="parcel-align-scale" type="number" min="50" max="200" step="0.1" value="100"></label><label for="parcel-align-rotation">順時針旋轉（度）<input id="parcel-align-rotation" type="number" min="-180" max="180" step="0.1" value="0"></label></div><button id="parcel-original-alignment" class="alignment-reset">使用原始座標</button></details><button id="parcel-reset-alignment" class="alignment-reset">回到預設位置</button><div id="parcel-alignment-state" class="alignment-live" aria-live="polite">使用預設位置</div></details></article>
+      </div>
+      <div class="panel-footer"><div class="legend"><span class="parcel-line" id="parcel-legend-line"></span><span>地界與地號</span></div><div class="legend pdf-highlight-legend" id="pdf-highlight-legend" hidden><span class="pdf-highlight-swatch"></span><span>PDF 原有橘色標示</span></div><p>未拍攝的區域保留白色。<br>地塊依提供圖像對位，作位置參考。</p><button id="reset-layers" class="reset-button"><svg><use href="#reset-icon"/></svg>重設圖層</button></div>
+    </aside>
+  </main>
+  <dialog id="info-dialog"><div class="dialog-heading"><h2>資料與使用說明</h2><button id="close-info" class="icon-button" aria-label="關閉資料說明"><svg><use href="#close-icon"/></svg></button></div><div class="dialog-content"><section><h3>獨立分享版</h3><p>航拍、衛星參考圖與地塊圖已隨檔案提供，可離線使用。每位使用者的筆跡與位置微調保存在自己的瀏覽器，不會自動同步給他人。開啟外部地圖連結時需要網路。</p></section><section id="flight12-note"><h3>影像定位</h3><p>部分區域依 GPS 與相鄰照片定位，尚未取得共同固定地物校正。</p></section>
+    <section><h3>同一範圍，自由疊合</h3><p>範圍以「地塊資料／全景_0.png」整張圖的地理範圍為準，未拍攝區域保留白色。各層共享同一個縮放與位置；由下而上為高清航拍、Google 地圖、地塊與地號。</p><p>透明度 0% 代表完整顯示，100% 代表完全透明。獨立版已套用製作時的圖層狀態與相對位置：航拍開啟、透明度 0%；Google 地圖關閉、透明度 30%；地塊關閉、透明度 30%。</p></section>
+    <section><h3>高清航拍圖</h3><p>由裁切範圍內的高解析航拍影像產生，保留範圍內的原始輸出細節。只使用實拍影像，沒有生成或補畫景物。未拍攝範圍保留白色。</p><p>少數區域依 GPS 定位，電線與高架物仍可能有局部接縫偏差。</p></section>
+    <section><h3>Google 地圖</h3><p>Google 衛星參考截圖已套用你確認的位置作為預設對位，並非即時地圖。航拍部分路段有 GPS 拼接的位置偏差，因此所有區域無法只靠一次平移完全重合。可展開 Google 圖層的「位置微調」用四個方向鍵調整位置，步距滑軌為 1–10 px；上方比例尺會依步距和目前縮放即時換算地面距離。展開「數值、比例與旋轉」可繼續微調，或一鍵回到預設位置；原始座標保留在進階設定內。後續微調儲存在此瀏覽器；Google 與地塊各自獨立，不改寫航拍影像。</p><p>不同拍攝日期與影像解析度也會造成外觀差異。手動微調為視覺對照用途。</p><p><a id="google-map-link" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">在 Google 地圖查看此處</a></p></section>
+    <section><h3>地塊與地號</h3><p>預設使用「全景_0.png」擷取的紫紅色地界與地號，原圖的衛星背景已去除，沒有資料的區域透明，不補繪地界。保留現有地塊的位置、比例與旋轉。也可在「地塊圖來源」選擇先前的 PDF 圖層；兩個來源共用地塊位置微調。</p><p>展開「地塊位置微調」可獨立調整位置、比例及旋轉，步距為 1–10 px，並附即時比例尺。圖像對位供位置參考，尚未經現地測量確認。PDF 的橘色標示僅代表原有標記。</p><p class="source-link">參考來源：<a href="https://maps.nlsc.gov.tw/S09SOA/pro/Wms_ajax_main.jsp" target="_blank" rel="noopener noreferrer">國土測繪中心圖資服務</a></p></section>
+    <section><h3>操作方式</h3><p>拖曳平移，滾輪或加減按鈕縮放；手機可雙指縮放。「回到全圖」返回預覽範圍，「原始細節」查看航拍原始輸出比例。</p><p>上方圖標可選記號筆、圖形、橡皮擦與亮點。矩形選兩個對角；圓形先選圓心；箭頭先選指向，再拉尾端。線段依序點選，回到起點便閉合並開始新線段，Enter 可結束未閉合線段。Esc 取消當前圖形。繪圖時按住空白鍵拖曳可移動地圖，也可切回手掌工具。</p><p>筆跡在獨立透明圖層，跟隨地圖縮放並儲存在目前瀏覽器；不會寫入原照片或自動分享。橡皮擦只擦筆跡；亮點不留痕跡。「重製」清空筆跡，可用復原還原。</p></section>
+  </div></dialog>
+</body>
+</html>

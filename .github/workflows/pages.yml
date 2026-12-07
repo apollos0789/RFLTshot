@@ -6,6 +6,7 @@ on:
     paths:
       - 'site.zip.*'
       - 'site-manifest.json'
+      - 'site-overrides/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,6 +36,7 @@ jobs:
           import hashlib
           import json
           import zipfile
+          import shutil
 
           manifest = json.loads(Path("site-manifest.json").read_text())
           archive = Path("site.zip")
@@ -54,6 +56,7 @@ jobs:
               for item in source.infolist():
                   assert (output / item.filename).resolve().is_relative_to(output.resolve())
               source.extractall(output)
+          shutil.copytree("site-overrides", output, dirs_exist_ok=True)
           assert (output / "index.html").is_file()
           PY
 
